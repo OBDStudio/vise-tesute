@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import Work from '../Work.astro';
+import Rail from '../Rail.astro';
+import { useTranslations, localePath, type Locale } from '../../i18n/ui';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+
+const all = (await getCollection('lucrari', ({ data }) => data.publicat)).sort(
+  (a, b) => a.data.ordine - b.data.ordine,
+);
+
+// Row one is the painted studies. Row two is the woven pieces — empty until
+// the tapestries are photographed, and hidden rather than shown empty.
+const studii = all.filter((w) => w.data.imagini.some((i) => i.fel === 'studiu'));
+const tapiserii = all.filter((w) => w.data.imagini.some((i) => i.fel === 'tapiserie'));
+const lead = studii[0];
+---
+
+<section class="hero">
+  <p class="kick">{t('hero.kicker')}</p>
+  <h1 class="hero__h">{t('hero.titlu')}</h1>
+  {lead && (
+    <figure class="hero__f">
+      <Work work={lead} locale={locale} sizes="(max-width:900px) 92vw, 48vw" eager />
+    </figure>
+  )}
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <p class="rise">{t('intro.1')}</p>
+    <p class="rise">{t('intro.2')}</p>
+    <p class="rise">{t('intro.3')}</p>
+  </div>
+</section>
+
+<section class="works" id="lucrari">
+  <div class="wrap works__hd">
+    <div>
+      <p class="lbl">{t('lucrari.eticheta')}</p>
+      <p class="worksnote">{t('lucrari.nota')}</p>
+    </div>
+    <button
+      class="rail__pause"
+      type="button"
+      aria-pressed="false"
+      data-pause={t('lucrari.pauza')}
+      data-play={t('lucrari.porneste')}
+    >
+      {t('lucrari.pauza')}
+    </button>
+  </div>
+
+  <Rail works={studii} locale={locale} fel="studiu" speed="96s" label={t('lucrari.studii')} />
+  <Rail
+    works={tapiserii}
+    locale={locale}
+    fel="tapiserie"
+    reverse
+    speed="112s"
+    label={t('lucrari.tapiserii')}
+  />
+
+  <div class="wrap more">
+    <a href={localePath(locale, '/galerie')}>{t('lucrari.toate')}</a>
+  </div>
+</section>
+
+<section class="comm">
+  <div class="wrap">
+    <p class="lbl">{t('artista.eticheta')}</p>
+    <blockquote class="quote rise">{t('artista.citat')}</blockquote>
+    <p class="src">{t('artista.sursa')}</p>
+    <p class="more"><a href={localePath(locale, '/artista')}>{t('artista.mai-mult')}</a></p>
+  </div>
+</section>
+
+<section class="prov">
+  <div class="wrap">
+    <div class="paths">
+      <div class="path">
+        <h3>{t('nav.comanda')}</h3>
+        <p>{t('comanda.intro')}</p>
+        <a href={localePath(locale, '/comanda')}>{t('comanda.eticheta')}</a>
+      </div>
+      <div class="path">
+        <h3>{t('nav.cursuri')}</h3>
+        <p>{t('cursuri.intro')}</p>
+        <a href={localePath(locale, '/cursuri')}>{t('cursuri.vezi')}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="courses">
+  <div class="wrap">
+    <p class="lbl">{t('provenienta.eticheta')}</p>
+    <p class="prov__p">{t('provenienta.text')}</p>
+  </div>
+</section>
+
+<section class="close" id="contact">
+  <div class="wrap">
+    <h2>{t('contact.titlu')}</h2>
+    <a class="cta" href={localePath(locale, '/contact')}>{t('contact.cta')}</a>
+  </div>
+</section>

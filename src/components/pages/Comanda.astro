@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Work from '../Work.astro';
+import { useTranslations, localePath, pick, asset, type Locale } from '../../i18n/ui';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+
+const steps = [1, 2, 3, 4] as const;
+
+const all = (await getCollection('lucrari', ({ data }) => data.publicat)).sort(
+  (a, b) => a.data.ordine - b.data.ordine,
+);
+const exemplu = all[1] ?? all[0];
+---
+
+<div class="wrap phead">
+  <p class="kick">{t('comanda.eticheta')}</p>
+  <h1 class="phead__t">{t('comanda.intro')}</h1>
+  <p class="phead__s">{t('lucrari.nota')}</p>
+</div>
+
+<div class="wrap">
+  <ol class="journey">
+    {steps.map((n) => (
+      <li class="jstep">
+        <span class="jstep__n">0{n}</span>
+        <h2 class="jstep__t">{t(`comanda.pas${n}.titlu` as any)}</h2>
+        <p class="jstep__p">{t(`comanda.pas${n}.text` as any)}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="terms">
+    {/* Priced as art, quoted per piece. No number on this page — the figure
+        comes out of a conversation, and a price list here would turn a
+        commission into a product. */}
+    <p>{t('comanda.pret')}</p>
+    <p class="lead">{t('comanda.termen')}</p>
+  </div>
+</div>
+
+{exemplu && (
+  <section class="detail">
+    <figure class="dt">
+      <div class="dt__crop">
+        <img
+          src={asset(`/img/${exemplu.data.imagini[0].src}-lg.jpg`)}
+          alt={`${pick(exemplu.data.titlu, locale)} — studiu pictat, ${pick(exemplu.data.tehnica, locale)}, ${exemplu.data.an}`}
+          loading="lazy"
+          decoding="async"
+          width="1600" height="1600"
+        />
+      </div>
+      <figcaption class="dt__cap">{t('comanda.pas2.text')}</figcaption>
+    </figure>
+  </section>
+)}
+
+<section class="close">
+  <div class="wrap">
+    <h2>{t('contact.titlu')}</h2>
+    <a class="cta" href={localePath(locale, '/contact')}>{t('contact.cta')}</a>
+  </div>
+</section>

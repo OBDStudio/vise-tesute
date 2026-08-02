@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Page-level styles that V2B's single landing page did not need.
+   base.css carries the chosen design system unchanged; everything here
+   extends it for the five pages that did not exist in the mockup.
+   ========================================================================== */
+
+/* ---- skip link ----------------------------------------------------------- */
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:var(--wall);
+  padding:.75rem 1.25rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.skip:focus{left:0}
+
+/* ---- page header (every page but Acasă) ---------------------------------- */
+.phead{padding-top:calc(4.25rem + clamp(3rem,7vw,6rem));padding-bottom:clamp(2.5rem,6vw,5rem)}
+.phead__t{font-weight:400;font-size:clamp(1.875rem,4.2vw,3.25rem);line-height:1.12;
+  letter-spacing:-.022em;max-width:20ch;margin-top:1.25rem;text-wrap:balance}
+.phead__s{margin-top:1.5rem;max-width:56ch;color:var(--dim);font-size:1.0625rem;line-height:1.72}
+
+/* ---- galerie: the full archive ------------------------------------------- */
+.archive{padding-bottom:var(--sec)}
+.arch__grp + .arch__grp{margin-top:clamp(4rem,9vw,8rem)}
+.arch__lbl{padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:clamp(2rem,4vw,3rem)}
+.arch__grid{display:grid;grid-template-columns:repeat(2,1fr);
+  gap:clamp(2.5rem,5vw,5rem) clamp(2rem,4vw,4rem)}
+.arch__grid img{width:100%}
+
+/* a work that has both a study and its woven piece shows them side by side —
+   the single most valuable thing this brand can put on a screen */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;align-items:start}
+.pair figcaption{grid-column:1 / -1}
+.pair__k{display:block;font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim);margin-top:.5rem}
+
+/* ---- comandă: the four steps --------------------------------------------- */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.5rem,3vw,3.5rem);
+  margin-top:clamp(2rem,4vw,3.5rem)}
+.jstep{border-top:1px solid var(--ink);padding-top:1.25rem}
+.jstep__n{font-size:.625rem;letter-spacing:.26em;color:var(--dim)}
+.jstep__t{font-weight:500;font-size:1.0625rem;margin-top:.9rem}
+.jstep__p{margin-top:.5rem;color:var(--dim);font-size:.9375rem}
+.terms{margin-top:clamp(3rem,6vw,5rem);display:flex;justify-content:space-between;gap:2rem;
+  flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.5rem}
+.terms p{max-width:44ch;color:var(--dim);font-size:.9375rem}
+.terms .lead{color:var(--ink)}
+
+/* ---- cursuri: the price list --------------------------------------------- */
+.plist{margin-top:clamp(2rem,4vw,3rem);max-width:58rem}
+.crs{display:grid;grid-template-columns:1fr auto;gap:.5rem 2rem;align-items:baseline;
+  padding-block:1.5rem;border-top:1px solid var(--line)}
+.crs__t{font-size:1.125rem;font-weight:400}
+.crs__p{font-size:1.125rem;white-space:nowrap}
+.crs__m{grid-column:1;color:var(--dim);font-size:.9375rem;max-width:52ch}
+.crs__f{grid-column:1 / -1;display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:.35rem}
+.crs__f span{font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.incl2{margin-top:1.5rem;font-size:.8125rem;color:var(--dim)}
+
+/* ---- artista -------------------------------------------------------------- */
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);
+  gap:clamp(2rem,5vw,5rem);align-items:start}
+.bio__t p{max-width:56ch;line-height:1.78}
+.bio__t p + p{margin-top:1.1em}
+.bio__f img{width:100%}
+.bio__cap{margin-top:.9rem;font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim)}
+
+/* a designed empty state: no portrait exists yet, and a broken frame would
+   be worse than an honest one */
+.missing{aspect-ratio:4/5;border:1px solid var(--line);display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:2rem;background:var(--wall2)}
+.missing span{font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+  max-width:24ch;line-height:2}
+
+/* ---- forms ---------------------------------------------------------------- */
+.form{max-width:38rem;margin-top:clamp(2rem,4vw,3rem)}
+.fset{border:0;padding:0;margin:0}
+.fset[hidden]{display:none}
+.f{margin-bottom:var(--space-f,2.25rem)}
+.f > label,.f > legend{display:block;font-size:.625rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--dim);margin-bottom:.6rem}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f textarea,.f select{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);background:transparent;
+  border:0;border-bottom:1px solid var(--line);padding:.6rem 0;border-radius:0;
+  transition:border-color .25s}
+.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-bottom-color:var(--ink)}
+.f input:focus-visible,.f textarea:focus-visible,.f select:focus-visible{
+  outline:2px solid var(--ink);outline-offset:4px}
+.f textarea{resize:vertical;min-height:5rem}
+.f select{appearance:none;cursor:pointer}
+.f ::placeholder{color:#A8A8A3}
+
+/* radio groups read as quiet choices, not as form controls */
+.opts{display:flex;gap:.6rem;flex-wrap:wrap}
+.opts label{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+  border:1px solid var(--line);padding:.7rem 1.1rem;font-size:.875rem;
+  transition:border-color .2s,background .2s}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label:hover{border-color:var(--ink)}
+.opts input:checked + span{font-weight:500}
+.opts label:has(input:checked){border-color:var(--ink);background:var(--wall2)}
+.opts label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+
+/* errors are words, in ink. Never red, never an icon alone. */
+.err{display:block;margin-top:.5rem;font-size:.8125rem;color:var(--ink)}
+.err:empty{display:none}
+.f[data-invalid] input,.f[data-invalid] select,.f[data-invalid] textarea{
+  border-bottom-color:var(--ink);border-bottom-width:2px}
+
+/* the honeypot must be reachable by a bot and invisible to a person */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.form__done{font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.4;max-width:32ch;
+  font-weight:300;padding-block:clamp(2rem,5vw,4rem)}
+.form button[type=submit]{margin-top:.5rem}
+.form button[type=submit][disabled]{opacity:.5;cursor:progress}
+
+/* ---- two-up teasers on the landing page ----------------------------------- */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);
+  margin-top:clamp(2rem,4vw,3rem)}
+.path{border-top:1px solid var(--ink);padding-top:1.25rem}
+.path h3{font-weight:400;font-size:clamp(1.25rem,2.2vw,1.75rem);letter-spacing:-.015em}
+.path p{margin-top:.75rem;color:var(--dim);max-width:32ch;font-size:.9375rem}
+.path a{display:inline-block;margin-top:1.25rem;font-size:.875rem;
+  border-bottom:1px solid var(--line);padding-bottom:.15em;transition:border-color .25s}
+.path a:hover{border-bottom-color:var(--ink)}
+
+.more{margin-top:clamp(2rem,4vw,3rem)}
+.more a{font-size:.875rem;border-bottom:1px solid var(--line);padding-bottom:.15em}
+.more a:hover{border-bottom-color:var(--ink)}
+
+/* ---- responsive ----------------------------------------------------------- */
+@media (max-width:900px){
+  .arch__grid{grid-template-columns:1fr;gap:3rem}
+  .bio{grid-template-columns:1fr}
+  .journey{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .journey,.paths{grid-template-columns:1fr}
+  .crs{grid-template-columns:1fr}
+  .crs__p{grid-column:1}
+  .pair{grid-template-columns:1fr}
+}

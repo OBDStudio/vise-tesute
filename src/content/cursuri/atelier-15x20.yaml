@@ -1,0 +1,16 @@
+# Prices are real, from Vise_Tesute_Scara_Preturi.xlsx.
+# To add a one-day course: copy this file, change format to "o-zi",
+# set ore/persoane_max/pret_lei, and give it a new ordine. Nothing else.
+titlu:
+  ro: "Atelier introductiv 15×20"
+  ru: "Вводный мастер-класс 15×20"
+format: atelier
+ore: 10
+persoane_max: 5
+pret_lei: 2600
+materiale_incluse: true
+ordine: 0
+publicat: true
+ce_faci:
+  ro: "O piesă mică, dusă de la urzeală până la finisare, într-o singură sesiune."
+  ru: "Небольшая работа, от основы до отделки, за одну сессию."

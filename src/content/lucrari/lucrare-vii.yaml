@@ -1,0 +1,21 @@
+# PLACEHOLDER. The image is Olga's real painted study; the title, year and
+# dimensions are not. Replace from her records before launch.
+titlu:
+  ro: "Fără titlu VII"
+  ru: "Без названия VII"
+an: 2025
+tehnica:
+  ro: "Guașă, ulei și aplicații"
+  ru: "Гуашь, масло, аппликация"
+# Real objects have real measurements. Left null rather than guessed.
+dimensiuni: null
+disponibilitate: colectie-privata
+ordine: 6
+publicat: true
+imagini:
+  - src: lucrare-vii
+    fel: studiu
+# When the woven piece is photographed, add it here and the gallery pairs
+# it with the study automatically:
+#  - src: lucrare-vii-tapiserie
+#    fel: tapiserie

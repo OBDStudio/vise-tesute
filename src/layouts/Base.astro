@@ -1,0 +1,204 @@
+---
+import { useTranslations, localePath, asset, type Locale } from '../i18n/ui';
+import '../styles/base.css';
+import '../styles/pages.css';
+
+interface Props {
+  /** Route without a locale prefix, e.g. "/galerie". Used for the
+   *  language toggle and hreflang so both point at the same page. */
+  path: string;
+  title?: string;
+  description?: string;
+  /** Acasă opens on the hero and has no page header. */
+  bare?: boolean;
+}
+
+const { path, title, description, bare = false } = Astro.props;
+const locale = (Astro.currentLocale ?? 'ro') as Locale;
+const t = useTranslations(locale);
+const other: Locale = locale === 'ro' ? 'ru' : 'ro';
+
+const nav = [
+  ['/galerie', 'nav.galerie'],
+  ['/comanda', 'nav.comanda'],
+  ['/cursuri', 'nav.cursuri'],
+  ['/artista', 'nav.artista'],
+  ['/contact', 'nav.contact'],
+] as const;
+
+const pageTitle = title ? `${title} — Vise Țesute` : t('site.titlu');
+const pageDesc = description ?? t('site.descriere');
+const canonical = new URL(localePath(locale, path), Astro.site);
+---
+
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDesc} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="ro" href={new URL(localePath('ro', path), Astro.site)} />
+  <link rel="alternate" hreflang="ru" href={new URL(localePath('ru', path), Astro.site)} />
+  <link rel="alternate" hreflang="x-default" href={new URL(localePath('ro', path), Astro.site)} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDesc} />
+  <meta property="og:locale" content={locale === 'ro' ? 'ro_MD' : 'ru_MD'} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <a class="skip" href="#main">{t('a11y.sari')}</a>
+
+  <header class="hd">
+    <a class="mark" href={localePath(locale, '/')} aria-label={t('nav.acasa.aria')}>
+      <img class="mark__img" src={asset("/img/wordmark-dark.png")} alt="" width="800" height="139" />
+    </a>
+    <nav class="nav" aria-label={t('nav.acasa')}>
+      {nav.map(([href, key]) => (
+        <a href={localePath(locale, href)} aria-current={path === href ? 'page' : undefined}>
+          {t(key)}
+        </a>
+      ))}
+    </nav>
+    <div class="lang">
+      <a href={localePath('ro', path)} aria-current={locale === 'ro' ? 'true' : undefined}>RO</a>
+      <span aria-hidden="true">/</span>
+      <a href={localePath('ru', path)} aria-current={locale === 'ru' ? 'true' : undefined}>RU</a>
+    </div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
+      {t('nav.meniu')}
+    </button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <div class="menu__top">
+      <span class="mark">
+        <img class="mark__img" src={asset("/img/wordmark-dark.png")} alt="Vise Țesute" width="800" height="139" />
+      </span>
+      <button class="menu__x" type="button">{t('nav.inchide')}</button>
+    </div>
+    <nav class="menu__nav" aria-label={t('nav.meniu')}>
+      <a href={localePath(locale, '/')}>{t('nav.acasa')}</a>
+      {nav.map(([href, key]) => <a href={localePath(locale, href)}>{t(key)}</a>)}
+    </nav>
+    <div class="menu__lang">
+      <a href={localePath('ro', path)} aria-current={locale === 'ro' ? 'true' : undefined}>RO</a>
+      <span aria-hidden="true">/</span>
+      <a href={localePath('ru', path)} aria-current={locale === 'ru' ? 'true' : undefined}>RU</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="ft">
+    <div class="ft__in">
+      <span class="mark mark--ft">
+        <img class="mark__img" src={asset("/img/wordmark-dark.png")} alt="Vise Țesute" width="800" height="139" />
+      </span>
+      <nav class="ft__nav" aria-label={t('nav.contact')}>
+        {nav.map(([href, key]) => <a href={localePath(locale, href)}>{t(key)}</a>)}
+      </nav>
+      <div class="ft__meta">
+        <a href="https://instagram.com/" rel="me noopener" target="_blank">{t('footer.instagram')}</a>
+        <span>RO / RU</span>
+        <span>{t('footer.loc')}</span>
+      </div>
+    </div>
+    <p class="ft__line">{t('footer.provenienta')}</p>
+  </footer>
+
+  <script>
+    // Reveal on enter, mobile menu, drifting rails. No framework, no build.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const io =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add('in');
+                  io!.unobserve(e.target);
+                }
+              }),
+            { rootMargin: '0px 0px -8% 0px' },
+          )
+        : null;
+    document.querySelectorAll('.rise').forEach((el) => {
+      io ? io.observe(el) : el.classList.add('in');
+    });
+
+    const burger = document.querySelector<HTMLButtonElement>('.burger');
+    const menu = document.getElementById('menu');
+    if (burger && menu) {
+      const close = menu.querySelector<HTMLButtonElement>('.menu__x')!;
+      const open = () => {
+        menu.hidden = false;
+        burger.setAttribute('aria-expanded', 'true');
+        close.focus();
+        document.body.style.overflow = 'hidden';
+      };
+      const shut = () => {
+        menu.hidden = true;
+        burger.setAttribute('aria-expanded', 'false');
+        burger.focus();
+        document.body.style.overflow = '';
+      };
+      burger.addEventListener('click', open);
+      close.addEventListener('click', shut);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) shut();
+      });
+      menu.querySelectorAll('.menu__nav a').forEach((a) => a.addEventListener('click', shut));
+    }
+
+    const hd = document.querySelector('.hd');
+    if (hd) {
+      addEventListener('scroll', () => hd.classList.toggle('scrolled', scrollY > 40), {
+        passive: true,
+      });
+    }
+
+    // Motion that runs longer than five seconds needs a real pause control
+    // (WCAG 2.2.2). This runs forever, so it gets a button as well as
+    // hover and focus pausing.
+    document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => {
+      const btn = rail.parentElement?.querySelector<HTMLButtonElement>('.rail__pause')
+        ?? document.querySelector<HTMLButtonElement>('.rail__pause');
+      if (reduce) {
+        rail.classList.add('is-paused');
+        if (btn) btn.hidden = true;
+        return;
+      }
+      rail.addEventListener('mouseenter', () => rail.classList.add('is-hover'));
+      rail.addEventListener('mouseleave', () => rail.classList.remove('is-hover'));
+      rail.addEventListener('focusin', () => rail.classList.add('is-hover'));
+      rail.addEventListener('focusout', () => rail.classList.remove('is-hover'));
+    });
+
+    const pause = document.querySelector<HTMLButtonElement>('.rail__pause');
+    if (pause) {
+      const rails = document.querySelectorAll<HTMLElement>('[data-rail]');
+      const labels = {
+        pause: pause.dataset.pause ?? 'Pauză',
+        play: pause.dataset.play ?? 'Pornește',
+      };
+      pause.addEventListener('click', () => {
+        const paused = !rails[0]?.classList.contains('is-paused');
+        rails.forEach((r) => r.classList.toggle('is-paused', paused));
+        pause.setAttribute('aria-pressed', String(paused));
+        pause.textContent = paused ? labels.play : labels.pause;
+      });
+    }
+  </script>
+</body>
+</html>

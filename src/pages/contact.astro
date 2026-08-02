@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Body from '../components/pages/Contact.astro';
+import { useTranslations } from '../i18n/ui';
+
+const locale = 'ro' as const;
+const t = useTranslations(locale);
+---
+
+<Base path="/contact" locale={locale} title={t('contact.eticheta')}>
+  <Body locale={locale} />
+</Base>

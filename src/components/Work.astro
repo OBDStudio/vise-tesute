@@ -1,0 +1,94 @@
+---
+import { useTranslations, pick, asset, type Locale } from '../i18n/ui';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  work: CollectionEntry<'lucrari'>;
+  locale: Locale;
+  /** Which image to show. "pereche" shows the study beside its woven piece
+   *  when both exist, and falls back to the study alone when they do not. */
+  fel?: 'studiu' | 'tapiserie' | 'pereche';
+  sizes?: string;
+  eager?: boolean;
+  /** Rail slides are duplicated for the seamless loop; the copies must not
+   *  be announced twice. */
+  ariaHidden?: boolean;
+}
+
+const {
+  work,
+  locale,
+  fel = 'studiu',
+  sizes = '(max-width:900px) 92vw, 44vw',
+  eager = false,
+  ariaHidden = false,
+} = Astro.props;
+
+const t = useTranslations(locale);
+const d = work.data;
+const titlu = pick(d.titlu, locale);
+const tehnica = pick(d.tehnica, locale);
+
+const studiu = d.imagini.find((i) => i.fel === 'studiu') ?? d.imagini[0];
+const tapiserie = d.imagini.find((i) => i.fel === 'tapiserie');
+const showPair = fel === 'pereche' && !!tapiserie;
+const single = fel === 'tapiserie' ? (tapiserie ?? studiu) : studiu;
+
+const alt = (kind: string) =>
+  `${titlu} — ${kind}, ${tehnica}, ${d.an}`;
+
+// Each candidate needs the base prefix individually — wrapping the whole
+// srcset string would only prefix the first URL.
+const srcset = (s: string) =>
+  `${asset(`/img/${s}-sm.jpg`)} 480w, ${asset(`/img/${s}-md.jpg`)} 900w, ${asset(`/img/${s}-lg.jpg`)} 1600w`;
+
+const meta = [tehnica, d.dimensiuni, String(d.an)].filter(Boolean).join(' · ');
+const stare = t(`disp.${d.disponibilitate}` as any);
+---
+
+<figure class={showPair ? 'pair' : ''} aria-hidden={ariaHidden ? 'true' : undefined}>
+  {showPair ? (
+    <>
+      <div>
+        <img
+          src={asset(`/img/${studiu.src}-md.jpg`)}
+          srcset={srcset(studiu.src)}
+          sizes="(max-width:768px) 92vw, 24vw"
+          alt={alt('studiu pictat')}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          width="1000" height="1000"
+        />
+        <span class="pair__k">{t('lucrari.studii')}</span>
+      </div>
+      <div>
+        <img
+          src={asset(`/img/${tapiserie!.src}-md.jpg`)}
+          srcset={srcset(tapiserie!.src)}
+          sizes="(max-width:768px) 92vw, 24vw"
+          alt={alt('tapiserie țesută')}
+          loading="lazy"
+          decoding="async"
+          width="1000" height="1000"
+        />
+        <span class="pair__k">{t('lucrari.tapiserii')}</span>
+      </div>
+    </>
+  ) : (
+    <img
+      src={asset(`/img/${single.src}-md.jpg`)}
+      srcset={srcset(single.src)}
+      sizes={sizes}
+      alt={alt(single.fel === 'tapiserie' ? 'tapiserie țesută' : 'studiu pictat')}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      width="1000" height="1000"
+    />
+  )}
+
+  <figcaption class="cap">
+    <span class="cap__t">{titlu}</span>
+    <span class="cap__m">{meta}</span>
+    <span class="cap__m">{stare}</span>
+  </figcaption>
+</figure>

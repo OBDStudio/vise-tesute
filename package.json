@@ -1,0 +1,19 @@
+{
+  "name": "vise-tesute",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.1.6"
+  },
+  "devDependencies": {
+    "cloudflared": "^0.7.1",
+    "wrangler": "^4.118.0"
+  }
+}

@@ -1,0 +1,16 @@
+# Prices are real, from Vise_Tesute_Scara_Preturi.xlsx.
+# To add a one-day course: copy this file, change format to "o-zi",
+# set ore/persoane_max/pret_lei, and give it a new ordine. Nothing else.
+titlu:
+  ro: "Curs de tapiserie 30×40"
+  ru: "Курс гобелена 30×40"
+format: curs
+ore: 20
+persoane_max: 5
+pret_lei: 4600
+materiale_incluse: true
+ordine: 1
+publicat: true
+ce_faci:
+  ro: "O lucrare pe care o duceți acasă gata de atârnat, cu tehnica deprinsă de la capăt."
+  ru: "Работа, которую вы забираете домой готовой к развеске, с освоенной техникой."

@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Work from '../Work.astro';
+import { useTranslations, localePath, type Locale } from '../../i18n/ui';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+
+const all = (await getCollection('lucrari', ({ data }) => data.publicat)).sort(
+  (a, b) => a.data.ordine - b.data.ordine,
+);
+
+// A work that has both a study and its woven piece is shown as a pair.
+// Everything else shows the study alone. As tapestries are photographed
+// they move from the second group into the first with no restructuring.
+const perechi = all.filter((w) => w.data.imagini.some((i) => i.fel === 'tapiserie'));
+const doarStudii = all.filter((w) => !w.data.imagini.some((i) => i.fel === 'tapiserie'));
+---
+
+<div class="wrap phead">
+  <p class="kick">{t('lucrari.eticheta')}</p>
+  <h1 class="phead__t">{t('lucrari.studii')}</h1>
+  <p class="phead__s">{t('lucrari.nota')}</p>
+</div>
+
+<div class="wrap archive">
+  {perechi.length > 0 && (
+    <section class="arch__grp">
+      <p class="lbl arch__lbl">{t('lucrari.tapiserii')}</p>
+      <div class="arch__grid">
+        {perechi.map((w) => (
+          <Work work={w} locale={locale} fel="pereche" />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="arch__grp">
+    {perechi.length > 0 && <p class="lbl arch__lbl">{t('lucrari.studii')}</p>}
+    <div class="arch__grid">
+      {doarStudii.map((w, i) => (
+        <Work work={w} locale={locale} fel="studiu" eager={i < 2} />
+      ))}
+    </div>
+  </section>
+</div>
+
+<section class="close">
+  <div class="wrap">
+    <h2>{t('contact.titlu')}</h2>
+    <a class="cta" href={localePath(locale, '/contact')}>{t('contact.cta')}</a>
+  </div>
+</section>
