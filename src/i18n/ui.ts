@@ -7,6 +7,64 @@ export type Locale = (typeof locales)[number];
 
 export const ui = {
   ro: {
+    'nav.portofoliu': 'Portofoliu',
+    'nav.tapiserii': 'Tapiserii',
+    'nav.consultare': 'Consultare',
+    'nav.despre': 'Despre',
+    'nav.atelier': 'Atelier',
+    'nav.util': 'Navigare utilitară',
+    'menu.loc': 'Chișinău · atelier pe programare',
+
+    'hero.eyebrow': 'Tapiserie premium · la comandă',
+    'hero.l1': 'Vise',
+    'hero.l2': 'Țesute',
+    'hero.cta': 'Vezi portofoliul',
+    'hero.scroll': 'Derulați pentru a descoperi',
+
+    'stmt.l1': 'Țesut la comandă',
+    'stmt.l2': 'pentru fiecare client',
+    'stmt.body': 'Fiecare panou pornește de la o discuție despre spațiu, lumină și materialul potrivit. Firul este ales și vopsit pentru proiect, iar țesutul se face manual, în atelier, pe război vertical.',
+
+    'marq.l1': 'Descoperă',
+    'marq.l2': 'Lucrările',
+
+    'stage.tap.eyebrow': 'Colecție',
+    'stage.tap.l1': 'Tapiserii',
+    'stage.tap.l2': 'de autor',
+    'stage.cur.eyebrow': 'Atelier · grupe de cinci',
+    'stage.cur.l1': 'Cursuri &',
+    'stage.cur.l2': 'masterclass',
+    'stage.con.eyebrow': 'Serviciu · ședință de 90 de minute',
+    'stage.con.l1': 'Consultare',
+    'stage.con.l2': 'de interior',
+    'stage.cta': 'Explorează',
+    'stage.lucrari': 'lucrări',
+
+    'idx.titlu': 'Portofoliu',
+    'idx.sub': 'de lucrări',
+    'idx.toate': 'Toate',
+    'idx.tapiserie': 'Tapiserie',
+    'idx.video': 'Video',
+    'idx.cursuri': 'Cursuri',
+    'idx.pauza': 'Pauză',
+    'idx.porneste': 'Pornește',
+    'idx.deriva': 'Lucrări, bandă în mișcare',
+
+    'wd.next': 'Lucrarea următoare',
+    'wd.inapoi': 'Înapoi la portofoliu',
+    'wd.dim': 'Dimensiuni',
+    'wd.mat': 'Materiale',
+    'wd.an': 'An',
+    'wd.tip': 'Tip',
+    'wd.necunoscut': 'De confirmat',
+
+    'foot.atelier': 'Atelier',
+    'foot.legal': 'Legal',
+    'foot.urmareste': 'Urmărește',
+    'foot.termeni': 'Termeni',
+    'foot.confidentialitate': 'Confidențialitate',
+    'foot.drepturi': 'Toate drepturile rezervate',
+
     'nav.acasa': 'Acasă',
     'nav.galerie': 'Galerie',
     'nav.comanda': 'Comandă',
@@ -140,6 +198,18 @@ export const ui = {
 
   // Populated before launch. Every missing key falls back to Romanian.
   ru: {
+    'nav.portofoliu': 'Портфолио',
+    'nav.tapiserii': 'Гобелены',
+    'nav.consultare': 'Консультация',
+    'nav.despre': 'О нас',
+    'nav.atelier': 'Ателье',
+    'menu.loc': 'Кишинёв · ателье по записи',
+    'hero.l1': 'Висе',
+    'hero.l2': 'Цесуте',
+    'idx.titlu': 'Портфолио',
+    'foot.atelier': 'Ателье',
+    'foot.legal': 'Правовая информация',
+    'foot.urmareste': 'Следите',
     'nav.acasa': 'Главная',
     'nav.galerie': 'Галерея',
     'nav.comanda': 'Заказ',

@@ -1,0 +1,68 @@
+---
+import { useTranslations, localePath, asset, pick, type Locale } from '../../i18n/ui';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  locale: Locale;
+  work: CollectionEntry<'lucrari'>;
+  next: CollectionEntry<'lucrari'>;
+  index: number;
+  total: number;
+}
+const { locale, work, next, index, total } = Astro.props;
+const t = useTranslations(locale);
+
+const d = work.data;
+const titlu = pick(d.titlu, locale);
+const tehnica = pick(d.tehnica, locale);
+const hero = d.imagini[0];
+
+// Dimensions are genuinely unknown for every piece. Rather than invent a
+// measurement for a real object, the row says so.
+const specs: [string, string][] = [
+  [t('wd.dim'), d.dimensiuni ?? t('wd.necunoscut')],
+  [t('wd.mat'), tehnica],
+  [t('wd.an'), String(d.an)],
+  [t('wd.tip'), t(`disp.${d.disponibilitate}` as any)],
+];
+---
+
+<section class="wd__hero">
+  <img src={asset(`/img/${hero.src}-lg.jpg`)}
+       srcset={`${asset(`/img/${hero.src}-md.jpg`)} 900w, ${asset(`/img/${hero.src}-lg.jpg`)} 1600w`}
+       sizes="100vw"
+       alt={`${titlu} — ${tehnica}, ${d.an}`} width="1600" height="1600" fetchpriority="high" />
+</section>
+
+<div class="wrap wd__body">
+  <p class="meta">{tehnica} · {d.an}</p>
+  <h1 class="d-l wd__title reveal">{titlu}</h1>
+
+  {d.descriere && <p class="body wd__desc">{pick(d.descriere, locale)}</p>}
+
+  <dl class="wd__specs">
+    {specs.map(([k, v]) => (
+      <div class="wd__spec">
+        <dt class="meta">{k}</dt>
+        <dd class="meta" style="color:var(--charcoal)">{v}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <p style="margin-top:60px">
+    <a class="pill pill--dark" href={localePath(locale, '/portofoliu')}>
+      <span>{t('wd.inapoi')}</span>
+    </a>
+  </p>
+</div>
+
+<a class="next" href={localePath(locale, `/lucrari/${next.id}`)}>
+  <span class="next__bg" aria-hidden="true">
+    <img src={asset(`/img/${next.data.imagini[0].src}-md.jpg`)} alt="" width="900" height="900" loading="lazy" />
+  </span>
+  <span class="meta" style="color:rgba(244,242,239,.7)">{t('wd.next')}</span>
+  <span class="d-l" style="font-size:clamp(2rem,5vw,4.5rem)">{pick(next.data.titlu, locale)}</span>
+  <span class="meta" style="color:rgba(244,242,239,.7)">
+    {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+  </span>
+</a>

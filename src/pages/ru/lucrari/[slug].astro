@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Body from '../../../components/pages/Lucrare.astro';
+import { getCollection } from 'astro:content';
+import { pick } from '../../../i18n/ui';
+
+const locale = 'ru' as const;
+
+export async function getStaticPaths() {
+  const works = (await getCollection('lucrari', ({ data }) => data.publicat)).sort(
+    (a, b) => a.data.ordine - b.data.ordine,
+  );
+  return works.map((work, i) => ({
+    params: { slug: work.id },
+    // next wraps to the first, so the band is never a dead end
+    props: { work, next: works[(i + 1) % works.length], index: i, total: works.length },
+  }));
+}
+
+const { work, next, index, total } = Astro.props;
+---
+
+<Base path={`/lucrari/${work.id}`} title={pick(work.data.titlu, locale)}>
+  <Body locale={locale} work={work} next={next} index={index} total={total} />
+</Base>

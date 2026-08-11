@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import { useTranslations, localePath, asset, pick, type Locale } from '../../i18n/ui';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = useTranslations(locale);
+
+const works = (await getCollection('lucrari', ({ data }) => data.publicat)).sort(
+  (a, b) => a.data.ordine - b.data.ordine,
+);
+
+// Only render a chip for a category that actually has works. A filter row of
+// dead buttons is worse than no filter row, and this scales to 62 works
+// without anyone editing a template.
+const present = [...new Set(works.map((w) => w.data.categorie))];
+const chips = present.length > 1 ? ['toate', ...present] : [];
+
+const years = works.map((w) => w.data.an).filter(Boolean);
+const span = years.length ? `${Math.min(...years)} — ${Math.max(...years)}` : '';
+
+// The row is duplicated so the drift loops seamlessly. The clones are
+// aria-hidden AND unfocusable, so keyboard and screen readers traverse the
+// ten works once, not twice.
+const speed = `${Math.max(60, works.length * 9)}s`;
+---
+
+<div class="idx">
+  <div class="wrap">
+    <h1 class="d-xl idx__title reveal">{t('idx.titlu')}</h1>
+    <p class="meta idx__sub">{works.length} {t('idx.sub')}{span && ` · ${span}`}</p>
+  </div>
+
+  {chips.length > 0 && (
+    <div class="idx__chips" role="group" aria-label={t('idx.titlu')}>
+      {chips.map((c) => (
+        <button class="chip" type="button" data-filter={c}
+                aria-pressed={c === 'toate' ? 'true' : 'false'}>
+          {t(`idx.${c}` as any)}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <!-- single drifting row, each work clickable -->
+  <div class="drift" style={`--speed:${speed}`}>
+    <div class="drift__track">
+      {works.map((w) => (
+        <a class="tile" data-cat={w.data.categorie} href={localePath(locale, `/lucrari/${w.id}`)}>
+          <div class="tile__img imgmask">
+            <img src={asset(`/img/${w.data.imagini[0].src}-md.jpg`)}
+                 srcset={`${asset(`/img/${w.data.imagini[0].src}-sm.jpg`)} 480w, ${asset(`/img/${w.data.imagini[0].src}-md.jpg`)} 900w`}
+                 sizes="(max-width:767px) 70vw, 25vw"
+                 alt={`${pick(w.data.titlu, locale)} — ${pick(w.data.tehnica, locale)}, ${w.data.an}`}
+                 width="900" height="900" loading="lazy" decoding="async" />
+          </div>
+          <p class="d-m tile__name">{pick(w.data.titlu, locale)}</p>
+          <p class="meta tile__tech">{pick(w.data.tehnica, locale)} · {w.data.an}</p>
+        </a>
+      ))}
+      {works.map((w) => (
+        <span class="tile" aria-hidden="true" tabindex="-1" inert>
+          <span class="tile__img imgmask" style="display:block">
+            <img src={asset(`/img/${w.data.imagini[0].src}-md.jpg`)} alt=""
+                 width="900" height="900" loading="lazy" decoding="async" />
+          </span>
+          <span class="d-m tile__name" style="display:block">{pick(w.data.titlu, locale)}</span>
+          <span class="meta tile__tech" style="display:block">{pick(w.data.tehnica, locale)} · {w.data.an}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="drift__bar">
+    <button class="chip" type="button" data-drift-pause aria-pressed="false"
+            data-pause={t('idx.pauza')} data-play={t('idx.porneste')}>{t('idx.pauza')}</button>
+  </div>
+</div>

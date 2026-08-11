@@ -35,6 +35,9 @@ const lucrari = defineCollection({
         }),
       )
       .min(1),
+    // Drives the portfolio filter chips. Only categories that actually have
+    // works get a chip rendered, so the row is never a set of dead filters.
+    categorie: z.enum(['tapiserie', 'video', 'cursuri']).default('tapiserie'),
     ordine: z.number().int().default(0),
     publicat: z.boolean().default(true),
   }),

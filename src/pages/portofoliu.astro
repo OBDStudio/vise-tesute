@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Body from '../components/pages/Portofoliu.astro';
+import { useTranslations } from '../i18n/ui';
+
+const locale = 'ro' as const;
+const t = useTranslations(locale);
+---
+
+<Base path="/portofoliu" title={t('idx.titlu')}>
+  <Body locale={locale} />
+</Base>

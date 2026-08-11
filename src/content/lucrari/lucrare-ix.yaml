@@ -10,6 +10,7 @@ tehnica:
 # Real objects have real measurements. Left null rather than guessed.
 dimensiuni: null
 disponibilitate: la-comanda
+categorie: tapiserie
 ordine: 8
 publicat: true
 imagini:

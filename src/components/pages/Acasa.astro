@@ -1,109 +1,143 @@
 ---
 import { getCollection } from 'astro:content';
-import Work from '../Work.astro';
-import Rail from '../Rail.astro';
-import { useTranslations, localePath, type Locale } from '../../i18n/ui';
+import { useTranslations, localePath, asset, pick, type Locale } from '../../i18n/ui';
 
 const { locale } = Astro.props as { locale: Locale };
 const t = useTranslations(locale);
 
-const all = (await getCollection('lucrari', ({ data }) => data.publicat)).sort(
+const works = (await getCollection('lucrari', ({ data }) => data.publicat)).sort(
+  (a, b) => a.data.ordine - b.data.ordine,
+);
+const cursuri = (await getCollection('cursuri', ({ data }) => data.publicat)).sort(
   (a, b) => a.data.ordine - b.data.ordine,
 );
 
-// Row one is the painted studies. Row two is the woven pieces — empty until
-// the tapestries are photographed, and hidden rather than shown empty.
-const studii = all.filter((w) => w.data.imagini.some((i) => i.fel === 'studiu'));
-const tapiserii = all.filter((w) => w.data.imagini.some((i) => i.fel === 'tapiserie'));
-const lead = studii[0];
+// Counts are computed. The wireframe hard-codes "62 DE LUCRĂRI"; a number
+// that drifts out of date is worse than no number.
+const nWorks = works.length;
+
+// Frame counts must match what ffmpeg produced, or the scrub ends early.
+const FRAMES_D = 113;
+const FRAMES_M = 75;
+
+const stages = [
+  { id: 'tapiserii', eyebrow: `${t('stage.tap.eyebrow')} · ${nWorks} ${t('stage.lucrari')}`,
+    l1: t('stage.tap.l1'), l2: t('stage.tap.l2'),
+    href: '/portofoliu', a: works[0], b: works[3] },
+  { id: 'cursuri', eyebrow: t('stage.cur.eyebrow'),
+    l1: t('stage.cur.l1'), l2: t('stage.cur.l2'),
+    href: '/contact?despre=curs', a: works[5], b: works[7] },
+  { id: 'consultare', eyebrow: t('stage.con.eyebrow'),
+    l1: t('stage.con.l1'), l2: t('stage.con.l2'),
+    href: '/contact?despre=consultare', a: works[8], b: works[2] },
+];
 ---
 
-<section class="hero">
-  <p class="kick">{t('hero.kicker')}</p>
-  <h1 class="hero__h">{t('hero.titlu')}</h1>
-  {lead && (
-    <figure class="hero__f">
-      <Work work={lead} locale={locale} sizes="(max-width:900px) 92vw, 48vw" eager />
-    </figure>
-  )}
-</section>
+<!-- 01 + 02 — one pinned video ground, two acts of type over it -->
+<section class="scrub" data-scrub data-base={asset('/hero')}
+         data-count-d={FRAMES_D} data-count-m={FRAMES_M}
+         style="height:340svh">
+  <div class="scrub__pin">
+    <img class="scrub__poster" src={asset('/hero/poster.webp')} alt="" width="1280" height="720" fetchpriority="high" />
+    <canvas class="scrub__canvas" aria-hidden="true"></canvas>
 
-<section class="intro">
-  <div class="wrap">
-    <p class="rise">{t('intro.1')}</p>
-    <p class="rise">{t('intro.2')}</p>
-    <p class="rise">{t('intro.3')}</p>
-  </div>
-</section>
+    <div class="scrub__ui">
+      <!-- act 01 -->
+      <div class="scrub__act">
+        <p class="eyebrow hero__eyebrow">{t('hero.eyebrow')}</p>
+        <h1 class="hero__lock">
+          <img src={asset('/img/wordmark-light.png')} alt={`${t('hero.l1')} ${t('hero.l2')}`}
+               width="800" height="139" fetchpriority="high" />
+        </h1>
+        <p class="hero__cta">
+          <a class="pill pill--bone" href={localePath(locale, '/portofoliu')}>
+            <span>{t('hero.cta')}</span>
+          </a>
+        </p>
+      </div>
 
-<section class="works" id="lucrari">
-  <div class="wrap works__hd">
-    <div>
-      <p class="lbl">{t('lucrari.eticheta')}</p>
-      <p class="worksnote">{t('lucrari.nota')}</p>
+      <!-- act 02 — same ground, new type -->
+      <div class="scrub__act" data-off>
+        <h2 class="d-l hero__h hero__stmt">{t('stmt.l1')}<br />{t('stmt.l2')}</h2>
+        <p class="body hero__body">{t('stmt.body')}</p>
+      </div>
     </div>
-    <button
-      class="rail__pause"
-      type="button"
-      aria-pressed="false"
-      data-pause={t('lucrari.pauza')}
-      data-play={t('lucrari.porneste')}
-    >
-      {t('lucrari.pauza')}
-    </button>
-  </div>
 
-  <Rail works={studii} locale={locale} fel="studiu" speed="96s" label={t('lucrari.studii')} />
-  <Rail
-    works={tapiserii}
-    locale={locale}
-    fel="tapiserie"
-    reverse
-    speed="112s"
-    label={t('lucrari.tapiserii')}
-  />
-
-  <div class="wrap more">
-    <a href={localePath(locale, '/galerie')}>{t('lucrari.toate')}</a>
+    <p class="scrub__scroll">{t('hero.scroll')}</p>
+    <div class="scrub__progress" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
-<section class="comm">
-  <div class="wrap">
-    <p class="lbl">{t('artista.eticheta')}</p>
-    <blockquote class="quote rise">{t('artista.citat')}</blockquote>
-    <p class="src">{t('artista.sursa')}</p>
-    <p class="more"><a href={localePath(locale, '/artista')}>{t('artista.mai-mult')}</a></p>
-  </div>
-</section>
-
-<section class="prov">
-  <div class="wrap">
-    <div class="paths">
-      <div class="path">
-        <h3>{t('nav.comanda')}</h3>
-        <p>{t('comanda.intro')}</p>
-        <a href={localePath(locale, '/comanda')}>{t('comanda.eticheta')}</a>
-      </div>
-      <div class="path">
-        <h3>{t('nav.cursuri')}</h3>
-        <p>{t('cursuri.intro')}</p>
-        <a href={localePath(locale, '/cursuri')}>{t('cursuri.vezi')}</a>
-      </div>
+<!-- 03 — works marquee: sticky headline, row travels in front of it -->
+<section class="marquee" data-marquee style="height:250svh" id="despre">
+  <div class="marquee__pin">
+    <h2 class="d-l marquee__h reveal">{t('marq.l1')} {t('marq.l2')}</h2>
+    <div class="marquee__row">
+      {works.map((w, i) => (
+        <a class="card" href={localePath(locale, `/lucrari/${w.id}`)}
+           style={`transform:rotate(${[-8, 4, -3, 5, -6, 2, -5, 3, -2, 5][i % 10]}deg) translateY(${[0, 40, -30, 60, -20, 30, -50, 20, -10, 45][i % 10]}px)`}>
+          <div class="card__img imgmask">
+            <img src={asset(`/img/${w.data.imagini[0].src}-md.jpg`)}
+                 alt={pick(w.data.titlu, locale)} width="900" height="900" loading="lazy" decoding="async" />
+          </div>
+          <div class="card__cap">
+            <p class="d-m card__name">{pick(w.data.titlu, locale)}</p>
+            <p class="card__tech">{t('idx.tapiserie')}</p>
+          </div>
+        </a>
+      ))}
     </div>
   </div>
 </section>
 
-<section class="courses">
-  <div class="wrap">
-    <p class="lbl">{t('provenienta.eticheta')}</p>
-    <p class="prov__p">{t('provenienta.text')}</p>
-  </div>
-</section>
+<!-- 04 — three category stages, charcoal, back to back -->
+{stages.map((s) => (
+  <section class="stage" id={s.id}>
+    {s.a && (
+      <div class="stage__panel stage__panel--l" aria-hidden="true">
+        <img src={asset(`/img/${s.a.data.imagini[0].src}-md.jpg`)} alt="" width="900" height="900" loading="lazy" />
+      </div>
+    )}
+    {s.b && (
+      <div class="stage__panel stage__panel--r" aria-hidden="true">
+        <img src={asset(`/img/${s.b.data.imagini[0].src}-md.jpg`)} alt="" width="900" height="900" loading="lazy" />
+      </div>
+    )}
+    <div class="stage__in">
+      <p class="eyebrow stage__eyebrow">{s.eyebrow}</p>
+      <h2 class="d-l reveal">{s.l1} {s.l2}</h2>
+      <p class="stage__cta">
+        <a class="pill pill--bone" href={localePath(locale, s.href)}><span>{t('stage.cta')}</span></a>
+      </p>
+    </div>
+  </section>
+))}
 
-<section class="close" id="contact">
-  <div class="wrap">
-    <h2>{t('contact.titlu')}</h2>
-    <a class="cta" href={localePath(locale, '/contact')}>{t('contact.cta')}</a>
+<!-- courses price list, anchored from the stage above -->
+<section class="act" id="preturi">
+  <div class="wrap center">
+    <p class="eyebrow" style="color:var(--muted)">{t('cursuri.eticheta')}</p>
+    <h2 class="d-l reveal" style="margin-top:22px">{t('stage.cur.l1')} {t('stage.cur.l2')}</h2>
+    <ul style="margin-top:60px;max-width:860px;margin-inline:auto;text-align:left">
+      {cursuri.map((c) => (
+        <li style="display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(26,26,26,.15)">
+          <span>
+            <span class="d-m" style="display:block">{pick(c.data.titlu, locale)}</span>
+            <span class="meta" style="display:block;margin-top:8px">
+              {c.data.ore} {t('cursuri.ore')} · max. {c.data.persoane_max} {t('cursuri.persoane')}
+              {c.data.materiale_incluse && ` · ${t('cursuri.incluse')}`}
+            </span>
+          </span>
+          <span class="d-m" style="white-space:nowrap">
+            {String(c.data.pret_lei).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} {t('cursuri.lei')}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p style="margin-top:46px">
+      <a class="pill pill--dark" href={`${localePath(locale, '/contact')}?despre=curs`}>
+        <span>{t('contact.cta')}</span>
+      </a>
+    </p>
   </div>
 </section>

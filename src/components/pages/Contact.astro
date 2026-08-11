@@ -5,45 +5,33 @@ const { locale } = Astro.props as { locale: Locale };
 const t = useTranslations(locale);
 ---
 
-<div class="wrap phead">
-  <p class="kick">{t('contact.eticheta')}</p>
-  <h1 class="phead__t">{t('contact.titlu')}</h1>
-  <p class="phead__s">{t('contact.intro')}</p>
-</div>
+<div class="wrap ct">
+  <p class="eyebrow" style="color:var(--muted)">{t('contact.eticheta')}</p>
+  <h1 class="d-l reveal" style="margin-top:22px;max-width:16ch">{t('contact.titlu')}</h1>
+  <p class="body" style="margin-top:26px;max-width:52ch;color:var(--muted)">{t('contact.intro')}</p>
 
-<div class="wrap">
-  <form class="form" id="enq" method="post" action="/api/enquiry" novalidate>
+  <form class="ct__form" id="enq" method="post" action="/api/enquiry" novalidate>
     <input type="hidden" name="locale" value={locale} />
-    <input type="hidden" name="utm_source" />
-    <input type="hidden" name="utm_medium" />
-    <input type="hidden" name="utm_campaign" />
-    <input type="hidden" name="referrer" />
-    <input type="hidden" name="landing" />
-    <input type="hidden" name="elapsed" value="0" />
+    <input type="hidden" name="utm_source" /><input type="hidden" name="utm_medium" />
+    <input type="hidden" name="utm_campaign" /><input type="hidden" name="referrer" />
+    <input type="hidden" name="landing" /><input type="hidden" name="elapsed" value="0" />
 
-    {/* Reachable by a bot, invisible and unfocusable to a person. */}
     <div class="hp" aria-hidden="true">
-      <label>Nu completați acest câmp<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      <label>Nu completați<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
     </div>
 
     <div class="f" data-field="despre">
       <fieldset class="fset">
         <legend>{t('form.despre')}</legend>
         <div class="opts">
-          <label>
-            <input type="radio" name="despre" value="comanda" required />
-            <span>{t('form.despre.comanda')}</span>
-          </label>
-          <label>
-            <input type="radio" name="despre" value="curs" required />
-            <span>{t('form.despre.curs')}</span>
-          </label>
+          <label><input type="radio" name="despre" value="comanda" required /><span>{t('form.despre.comanda')}</span></label>
+          <label><input type="radio" name="despre" value="curs" required /><span>{t('form.despre.curs')}</span></label>
+          <label><input type="radio" name="despre" value="consultare" required /><span>{t('nav.consultare')}</span></label>
         </div>
       </fieldset>
       <span class="err" data-err="despre"></span>
     </div>
 
-    {/* Commission branch — four questions, shown only when chosen. */}
     <fieldset class="fset" data-branch="comanda" hidden>
       <div class="f">
         <fieldset class="fset">
@@ -55,16 +43,11 @@ const t = useTranslations(locale);
           </div>
         </fieldset>
       </div>
-      <div class="f">
-        <label for="perete">{t('form.perete')}</label>
-        <input type="text" id="perete" name="perete" placeholder={t('form.perete.ph')} />
-      </div>
-      <div class="f">
-        <label for="cand">{t('form.cand')}</label>
-        <input type="text" id="cand" name="cand" placeholder={t('form.cand.ph')} />
-      </div>
-      <div class="f">
-        <label for="buget">{t('form.buget')}</label>
+      <div class="f"><label for="perete">{t('form.perete')}</label>
+        <input type="text" id="perete" name="perete" placeholder={t('form.perete.ph')} maxlength="500" /></div>
+      <div class="f"><label for="cand">{t('form.cand')}</label>
+        <input type="text" id="cand" name="cand" placeholder={t('form.cand.ph')} maxlength="500" /></div>
+      <div class="f"><label for="buget">{t('form.buget')}</label>
         <select id="buget" name="buget">
           <option value="">{t('form.buget.alege')}</option>
           <option value="sub-10k">{t('form.buget.1')}</option>
@@ -72,12 +55,9 @@ const t = useTranslations(locale);
           <option value="20-40k">{t('form.buget.3')}</option>
           <option value="peste-40k">{t('form.buget.4')}</option>
           <option value="discutam">{t('form.buget.5')}</option>
-        </select>
-      </div>
+        </select></div>
     </fieldset>
 
-    {/* Course branch — three questions. Which course is deliberately not
-        asked: Olga would rather understand the person and advise. */}
     <fieldset class="fset" data-branch="curs" hidden>
       <div class="f">
         <fieldset class="fset">
@@ -89,10 +69,8 @@ const t = useTranslations(locale);
           </div>
         </fieldset>
       </div>
-      <div class="f">
-        <label for="perioada">{t('form.perioada')}</label>
-        <input type="text" id="perioada" name="perioada" placeholder={t('form.perioada.ph')} />
-      </div>
+      <div class="f"><label for="perioada">{t('form.perioada')}</label>
+        <input type="text" id="perioada" name="perioada" placeholder={t('form.perioada.ph')} maxlength="500" /></div>
       <div class="f">
         <fieldset class="fset">
           <legend>{t('form.experienta')}</legend>
@@ -105,118 +83,38 @@ const t = useTranslations(locale);
       </div>
     </fieldset>
 
+    <!-- consultation shares the commission questions about the room, but not
+         budget: the session itself is fixed-price -->
+    <fieldset class="fset" data-branch="consultare" hidden>
+      <div class="f"><label for="camera">{t('form.perete')}</label>
+        <input type="text" id="camera" name="perete" placeholder={t('form.perete.ph')} maxlength="500" /></div>
+      <div class="f"><label for="cand2">{t('form.cand')}</label>
+        <input type="text" id="cand2" name="cand" placeholder={t('form.cand.ph')} maxlength="500" /></div>
+    </fieldset>
+
     <div class="f" data-field="nume">
       <label for="nume">{t('form.nume')}</label>
-      <input type="text" id="nume" name="nume" autocomplete="name" required />
+      <input type="text" id="nume" name="nume" autocomplete="name" maxlength="120" required />
       <span class="err" data-err="nume"></span>
     </div>
-
     <div class="f" data-field="email">
       <label for="email">{t('form.email')}</label>
-      <input type="email" id="email" name="email" autocomplete="email" required />
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="200" required />
       <span class="err" data-err="email"></span>
     </div>
-
     <div class="f">
-      <label for="telefon">{t('form.telefon')} <span style="text-transform:none;letter-spacing:0">({t('form.telefon.opt')})</span></label>
-      <input type="tel" id="telefon" name="telefon" autocomplete="tel" />
+      <label for="telefon">{t('form.telefon')}</label>
+      <input type="tel" id="telefon" name="telefon" autocomplete="tel" maxlength="60" />
     </div>
-
     <div class="f">
       <label for="mesaj">{t('form.mesaj')}</label>
-      <textarea id="mesaj" name="mesaj" rows="4"></textarea>
+      <textarea id="mesaj" name="mesaj" rows="4" maxlength="4000"></textarea>
     </div>
 
     <span class="err" data-err="form"></span>
-    <button class="cta" type="submit">{t('form.trimite')}</button>
+    <p><button class="pill pill--dark" type="submit"><span>{t('form.trimite')}</span></button></p>
   </form>
 
-  <p class="form__done" id="enq-done" hidden>{t('form.succes')}</p>
+  <p class="ct__done" id="enq-done" hidden>{t('form.succes')}</p>
 </div>
 
-<script is:inline define:vars={{ msgs: {
-  nume: t('form.eroare.nume'),
-  email: t('form.eroare.email'),
-  despre: t('form.eroare.despre'),
-  retea: t('form.eroare.retea'),
-} }}>
-  (function () {
-    var form = document.getElementById('enq');
-    if (!form) return;
-    var done = document.getElementById('enq-done');
-    var started = Date.now();
-
-    // Attribution has to be captured at submission — it cannot be
-    // reconstructed from an email afterwards.
-    var q = new URLSearchParams(location.search);
-    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
-      var el = form.elements[k];
-      if (el) el.value = q.get(k) || '';
-    });
-    if (form.elements.referrer) form.elements.referrer.value = document.referrer || '';
-    if (form.elements.landing) form.elements.landing.value = location.pathname;
-
-    var branches = form.querySelectorAll('[data-branch]');
-    function show(which) {
-      branches.forEach(function (b) {
-        var on = b.dataset.branch === which;
-        b.hidden = !on;
-        // A hidden branch must not submit its values.
-        b.querySelectorAll('input,select,textarea').forEach(function (i) { i.disabled = !on; });
-      });
-    }
-    show(null);
-
-    form.querySelectorAll('input[name=despre]').forEach(function (r) {
-      r.addEventListener('change', function () { show(r.value); setErr('despre', ''); });
-    });
-
-    // A link may open the form already on a branch, e.g. /contact?despre=curs
-    var pre = q.get('despre');
-    if (pre === 'curs' || pre === 'comanda') {
-      var r = form.querySelector('input[name=despre][value="' + pre + '"]');
-      if (r) { r.checked = true; show(pre); }
-    }
-
-    function setErr(name, text) {
-      var s = form.querySelector('[data-err="' + name + '"]');
-      if (s) s.textContent = text;
-      var f = form.querySelector('[data-field="' + name + '"]');
-      if (f) { text ? f.setAttribute('data-invalid', '') : f.removeAttribute('data-invalid'); }
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      ['nume', 'email', 'despre', 'form'].forEach(function (k) { setErr(k, ''); });
-
-      var fd = new FormData(form);
-      var first = null;
-      if (!fd.get('despre')) { setErr('despre', msgs.despre); first = first || 'despre'; }
-      if (!String(fd.get('nume') || '').trim()) { setErr('nume', msgs.nume); first = first || 'nume'; }
-      var email = String(fd.get('email') || '');
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setErr('email', msgs.email); first = first || 'email'; }
-      if (first) {
-        var el = form.querySelector('[data-field="' + first + '"] input, [data-field="' + first + '"] select');
-        if (el) el.focus();
-        return;
-      }
-
-      fd.set('elapsed', String(Math.round((Date.now() - started) / 1000)));
-      var btn = form.querySelector('button[type=submit]');
-      btn.disabled = true;
-
-      fetch(form.action, { method: 'POST', body: fd })
-        .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
-        .then(function () {
-          form.hidden = true;
-          done.hidden = false;
-          done.setAttribute('tabindex', '-1');
-          done.focus();
-        })
-        .catch(function () {
-          btn.disabled = false;
-          setErr('form', msgs.retea);
-        });
-    });
-  })();
-</script>
