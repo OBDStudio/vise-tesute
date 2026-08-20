@@ -274,16 +274,29 @@ function index() {
     if (initial && chips.some((c) => c.dataset.filter === initial)) apply(initial);
   }
 
-  // drift pause control — motion that runs forever needs a real one
-  const pause = document.querySelector<HTMLButtonElement>('[data-drift-pause]');
-  const drift = document.querySelector<HTMLElement>('.drift');
-  if (pause && drift) {
-    if (reduce) pause.hidden = true;
-    pause.addEventListener('click', () => {
-      const p = drift.classList.toggle('is-paused');
-      pause.setAttribute('aria-pressed', String(p));
-      pause.textContent = p ? pause.dataset.play! : pause.dataset.pause!;
-    });
+  // grid stagger — 60ms per column, column count branches at 767px
+  const gridTiles = [...document.querySelectorAll<HTMLElement>('.idx__tile')];
+  if (gridTiles.length) {
+    const setStagger = () => {
+      const cols = matchMedia('(max-width: 767px)').matches ? 2 : 4;
+      gridTiles.forEach((el, i) => el.style.setProperty('--d', `${(i % cols) * 60}ms`));
+    };
+    setStagger();
+    addEventListener('resize', setStagger);
+  }
+
+  // grid/line view toggle — desktop only, mobile hides the toggle via CSS
+  const toggle = document.querySelector<HTMLElement>('[data-view-toggle]');
+  const grid = document.getElementById('idx-grid');
+  const line = document.getElementById('idx-line');
+  if (toggle && grid && line) {
+    const btns = [...toggle.querySelectorAll<HTMLButtonElement>('[data-view]')];
+    const apply = (view: string) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+      grid.hidden = view !== 'grila';
+      line.hidden = view !== 'linie';
+    };
+    btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.view!)));
   }
 }
 

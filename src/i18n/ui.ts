@@ -46,9 +46,9 @@ export const ui = {
     'idx.tapiserie': 'Tapiserie',
     'idx.video': 'Video',
     'idx.cursuri': 'Cursuri',
-    'idx.pauza': 'Pauză',
-    'idx.porneste': 'Pornește',
-    'idx.deriva': 'Lucrări, bandă în mișcare',
+    'idx.grila': 'Grilă',
+    'idx.linie': 'Listă',
+    'idx.vizualizare': 'Comutare vizualizare',
 
     'wd.next': 'Lucrarea următoare',
     'wd.inapoi': 'Înapoi la portofoliu',

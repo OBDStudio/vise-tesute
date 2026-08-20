@@ -17,11 +17,6 @@ const chips = present.length > 1 ? ['toate', ...present] : [];
 
 const years = works.map((w) => w.data.an).filter(Boolean);
 const span = years.length ? `${Math.min(...years)} — ${Math.max(...years)}` : '';
-
-// The row is duplicated so the drift loops seamlessly. The clones are
-// aria-hidden AND unfocusable, so keyboard and screen readers traverse the
-// ten works once, not twice.
-const speed = `${Math.max(60, works.length * 9)}s`;
 ---
 
 <div class="idx">
@@ -41,37 +36,41 @@ const speed = `${Math.max(60, works.length * 9)}s`;
     </div>
   )}
 
-  <!-- single drifting row, each work clickable -->
-  <div class="drift" style={`--speed:${speed}`}>
-    <div class="drift__track">
-      {works.map((w) => (
-        <a class="tile" data-cat={w.data.categorie} href={localePath(locale, `/lucrari/${w.id}`)}>
-          <div class="tile__img imgmask">
-            <img src={asset(`/img/${w.data.imagini[0].src}-md.jpg`)}
-                 srcset={`${asset(`/img/${w.data.imagini[0].src}-sm.jpg`)} 480w, ${asset(`/img/${w.data.imagini[0].src}-md.jpg`)} 900w`}
-                 sizes="(max-width:767px) 70vw, 25vw"
-                 alt={`${pick(w.data.titlu, locale)} — ${pick(w.data.tehnica, locale)}, ${w.data.an}`}
-                 width="900" height="900" loading="lazy" decoding="async" />
-          </div>
-          <p class="d-m tile__name">{pick(w.data.titlu, locale)}</p>
-          <p class="meta tile__tech">{pick(w.data.tehnica, locale)} · {w.data.an}</p>
-        </a>
-      ))}
-      {works.map((w) => (
-        <span class="tile" aria-hidden="true" tabindex="-1" inert>
-          <span class="tile__img imgmask" style="display:block">
-            <img src={asset(`/img/${w.data.imagini[0].src}-md.jpg`)} alt=""
-                 width="900" height="900" loading="lazy" decoding="async" />
-          </span>
-          <span class="d-m tile__name" style="display:block">{pick(w.data.titlu, locale)}</span>
-          <span class="meta tile__tech" style="display:block">{pick(w.data.tehnica, locale)} · {w.data.an}</span>
-        </span>
-      ))}
-    </div>
+  <!-- grid view: 4 columns desktop / 2 columns mobile, every work clickable -->
+  <div class="idx__grid" id="idx-grid" data-view-panel="grila">
+    {works.map((w) => (
+      <a class="tile idx__tile rise" data-cat={w.data.categorie}
+         href={localePath(locale, `/lucrari/${w.id}`)}>
+        <div class="tile__img imgmask">
+          <img src={asset(`/img/${w.data.imagini[0].src}-md.jpg`)}
+               srcset={`${asset(`/img/${w.data.imagini[0].src}-sm.jpg`)} 480w, ${asset(`/img/${w.data.imagini[0].src}-md.jpg`)} 900w`}
+               sizes="(max-width:767px) 45vw, 23vw"
+               alt={`${pick(w.data.titlu, locale)} — ${pick(w.data.tehnica, locale)}, ${w.data.an}`}
+               width="900" height="900" loading="lazy" decoding="async" />
+        </div>
+        <p class="d-m tile__name">{pick(w.data.titlu, locale)}</p>
+        <p class="meta tile__tech">{pick(w.data.tehnica, locale)} · {w.data.an}</p>
+      </a>
+    ))}
   </div>
 
-  <div class="drift__bar">
-    <button class="chip" type="button" data-drift-pause aria-pressed="false"
-            data-pause={t('idx.pauza')} data-play={t('idx.porneste')}>{t('idx.pauza')}</button>
+  <!-- line view: desktop only, thumbnail reveals on hover/focus -->
+  <div class="idx__line" id="idx-line" data-view-panel="linie" hidden>
+    {works.map((w) => (
+      <a class="idx__row" data-cat={w.data.categorie}
+         href={localePath(locale, `/lucrari/${w.id}`)}>
+        <span class="d-m">{pick(w.data.titlu, locale)}</span>
+        <span class="meta">{pick(w.data.tehnica, locale)} · {w.data.an}</span>
+        <span class="idx__row-thumb" aria-hidden="true">
+          <img src={asset(`/img/${w.data.imagini[0].src}-sm.jpg`)} alt=""
+               width="192" height="192" loading="lazy" decoding="async" />
+        </span>
+      </a>
+    ))}
+  </div>
+
+  <div class="caps caps--r" role="group" aria-label={t('idx.vizualizare')} data-view-toggle>
+    <button type="button" data-view="grila" aria-pressed="true">{t('idx.grila')}</button>
+    <button type="button" data-view="linie" aria-pressed="false">{t('idx.linie')}</button>
   </div>
 </div>
