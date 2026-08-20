@@ -185,8 +185,15 @@ function heroScrub() {
 }
 
 /* ------------------------------------------------------------ marquee row */
-/** Cards travel on X, mapped from vertical progress through the pinned
- *  track. Transform only — never `left` — so it stays on the compositor. */
+/** Cards travel mapped from vertical progress through the pinned track —
+ *  on X at desktop widths, on Y below 767px. Transform only — never `left`
+ *  or `top` — so it stays on the compositor either way.
+ *  The mobile axis is a deliberate choice, not from the Figma file (which
+ *  mocks a static two-card collage on mobile with no scroll-linked travel):
+ *  keep the scroll-driven feel on mobile but let it read top-to-bottom
+ *  instead of side-to-side. The start offset and travel divisor below are
+ *  first-pass constants — they need real-device tuning, not just DevTools
+ *  emulation, to confirm the stack starts/ends in a sensible place. */
 function marquee() {
   const track = document.querySelector<HTMLElement>('[data-marquee]');
   if (!track || reduce) return;
@@ -200,8 +207,14 @@ function marquee() {
     const total = r.height - innerHeight;
     if (total <= 0) return;
     const p = clamp01(-r.top / total);
-    const travel = row!.scrollWidth - innerWidth * 0.1;
-    row!.style.transform = `translate3d(${(innerWidth - p * travel).toFixed(1)}px,-50%,0)`;
+    if (matchMedia('(max-width: 767px)').matches) {
+      const travel = row!.scrollHeight - innerHeight * 0.1;
+      const y = innerHeight * 0.3 - p * travel;
+      row!.style.transform = `translate3d(-50%,${y.toFixed(1)}px,0)`;
+    } else {
+      const travel = row!.scrollWidth - innerWidth * 0.1;
+      row!.style.transform = `translate3d(${(innerWidth - p * travel).toFixed(1)}px,-50%,0)`;
+    }
   }
   const onScroll = () => {
     if (!raf) raf = requestAnimationFrame(place);

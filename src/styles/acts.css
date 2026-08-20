@@ -73,6 +73,11 @@ canvas.scrub__canvas { display: block; }
   position: absolute; z-index: 3; top: 50%; left: 0;
   display: flex; gap: 40px; will-change: transform;
 }
+/* mobile travels vertically instead of horizontally — JS drives translateY
+   only, so the row is re-anchored to a centered column here */
+@media (max-width: 767px) {
+  .marquee__row { flex-direction: column; top: 0; left: 50%; gap: 24px; }
+}
 
 /* card anatomy from the style tile */
 .card {
