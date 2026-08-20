@@ -21,9 +21,9 @@ export const ui = {
     'hero.cta': 'Vezi portofoliul',
     'hero.scroll': 'Derulați pentru a descoperi',
 
-    'stmt.l1': 'Țesut la comandă',
+    'stmt.l1': 'Țesut manual',
     'stmt.l2': 'pentru fiecare client',
-    'stmt.body': 'Fiecare panou pornește de la o discuție despre spațiu, lumină și materialul potrivit. Firul este ales și vopsit pentru proiect, iar țesutul se face manual, în atelier, pe război vertical.',
+    'stmt.body': 'Fiecare piesă pornește de la o discuție despre spațiu, lumină și materialul potrivit. Firul este ales și vopsit pentru proiect, iar țesutul se face manual, în atelier, pe război vertical.',
 
     'marq.l1': 'Descoperă',
     'marq.l2': 'Lucrările',
@@ -36,7 +36,7 @@ export const ui = {
     'stage.cur.l2': 'masterclass',
     'stage.con.eyebrow': 'Serviciu · ședință de 90 de minute',
     'stage.con.l1': 'Consultare',
-    'stage.con.l2': 'de interior',
+    'stage.con.l2': '',
     'stage.cta': 'Explorează',
     'stage.lucrari': 'lucrări',
 
@@ -58,7 +58,6 @@ export const ui = {
     'wd.tip': 'Tip',
     'wd.necunoscut': 'De confirmat',
 
-    'foot.atelier': 'Atelier',
     'foot.legal': 'Legal',
     'foot.urmareste': 'Urmărește',
     'foot.termeni': 'Termeni',
@@ -207,7 +206,6 @@ export const ui = {
     'hero.l1': 'Висе',
     'hero.l2': 'Цесуте',
     'idx.titlu': 'Портфолио',
-    'foot.atelier': 'Ателье',
     'foot.legal': 'Правовая информация',
     'foot.urmareste': 'Следите',
     'nav.acasa': 'Главная',
