@@ -37,10 +37,9 @@ canvas.scrub__canvas { display: block; }
 
 .hero__eyebrow { margin-bottom: 34px; }
 @media (max-width: 767px) { .hero__eyebrow { margin-bottom: 24px; } }
-/* the wordmark is the hero lockup, at display scale */
-.hero__lock { margin: 0 auto; width: min(76vw, 720px); }
-.hero__lock img { width: 100%; height: auto; }
-@media (max-width: 767px) { .hero__lock { width: 84vw; } }
+/* Display XL headline per the Figma hero annotation, constrained so it wraps
+   sensibly rather than running the full pinned-stage width */
+.hero__title { max-width: 20ch; margin-inline: auto; }
 
 /* act 02 sets two lines and must hold them — at Display L the second line
    wrapped to a third and ran off the bottom of the stage */

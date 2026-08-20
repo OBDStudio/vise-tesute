@@ -35,7 +35,9 @@ const footerCols = [
   { head: 'foot.legal', links: [
       ['foot.termeni', '/termeni'], ['foot.confidentialitate', '/confidentialitate'],
     ] },
-  { head: 'foot.urmareste', links: [['footer.instagram', '#']] },
+  { head: 'foot.urmareste', links: [
+      ['footer.instagram', '#'], ['footer.facebook', '#'], ['footer.scrie-ne', '/contact'],
+    ] },
 ] as const;
 
 const pageTitle = title ? `${title} — Vise Țesute` : t('site.titlu');

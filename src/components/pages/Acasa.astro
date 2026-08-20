@@ -22,13 +22,13 @@ const FRAMES_M = 75;
 
 const stages = [
   { id: 'tapiserii', eyebrow: `${t('stage.tap.eyebrow')} · ${nWorks} ${t('stage.lucrari')}`,
-    l1: t('stage.tap.l1'), l2: t('stage.tap.l2'),
+    l1: t('stage.tap.l1'), l2: t('stage.tap.l2'), cta: t('stage.tap.cta'),
     href: '/portofoliu', a: works[0], b: works[3] },
   { id: 'consultare', eyebrow: t('stage.con.eyebrow'),
-    l1: t('stage.con.l1'), l2: t('stage.con.l2'),
+    l1: t('stage.con.l1'), l2: t('stage.con.l2'), cta: t('stage.con.cta'),
     href: '/contact?despre=consultare', a: works[8], b: works[2] },
   { id: 'cursuri', eyebrow: t('stage.cur.eyebrow'),
-    l1: t('stage.cur.l1'), l2: t('stage.cur.l2'),
+    l1: t('stage.cur.l1'), l2: t('stage.cur.l2'), cta: t('cursuri.vezi'),
     href: '/contact?despre=curs', a: works[5], b: works[7] },
 ];
 ---
@@ -45,10 +45,7 @@ const stages = [
       <!-- act 01 -->
       <div class="scrub__act">
         <p class="eyebrow hero__eyebrow">{t('hero.eyebrow')}</p>
-        <h1 class="hero__lock">
-          <img src={asset('/img/wordmark-light.png')} alt={`${t('hero.l1')} ${t('hero.l2')}`}
-               width="800" height="139" fetchpriority="high" />
-        </h1>
+        <h1 class="d-xl hero__h hero__title reveal">{t('hero.titlu')}</h1>
         <p class="hero__cta">
           <a class="pill pill--bone" href={localePath(locale, '/portofoliu')}>
             <span>{t('hero.cta')}</span>
@@ -107,7 +104,7 @@ const stages = [
       <p class="eyebrow stage__eyebrow">{s.eyebrow}</p>
       <h2 class="d-l reveal">{s.l1} {s.l2}</h2>
       <p class="stage__cta">
-        <a class="pill pill--bone" href={localePath(locale, s.href)}><span>{t('stage.cta')}</span></a>
+        <a class="pill pill--bone" href={localePath(locale, s.href)}><span>{s.cta}</span></a>
       </p>
     </div>
   </section>

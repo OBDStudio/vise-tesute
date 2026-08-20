@@ -16,8 +16,6 @@ export const ui = {
     'menu.loc': 'Chișinău · atelier pe programare',
 
     'hero.eyebrow': 'Tapiserie premium · la comandă',
-    'hero.l1': 'Vise',
-    'hero.l2': 'Țesute',
     'hero.cta': 'Vezi portofoliul',
     'hero.scroll': 'Derulați pentru a descoperi',
 
@@ -31,20 +29,21 @@ export const ui = {
     'stage.tap.eyebrow': 'Colecție',
     'stage.tap.l1': 'Tapiserii',
     'stage.tap.l2': 'de autor',
+    'stage.tap.cta': 'Vezi colecția',
     'stage.cur.eyebrow': 'Atelier · grupe de cinci',
     'stage.cur.l1': 'Cursuri &',
     'stage.cur.l2': 'masterclass',
     'stage.con.eyebrow': 'Serviciu · ședință de 90 de minute',
     'stage.con.l1': 'Consultare',
     'stage.con.l2': '',
-    'stage.cta': 'Explorează',
+    'stage.con.cta': 'Scrie-mi',
     'stage.lucrari': 'lucrări',
 
     'idx.titlu': 'Portofoliu',
     'idx.sub': 'de lucrări',
     'idx.toate': 'Toate',
     'idx.tapiserie': 'Tapiserie',
-    'idx.video': 'Video',
+    'idx.picturi': 'Picturi',
     'idx.cursuri': 'Cursuri',
     'idx.grila': 'Grilă',
     'idx.linie': 'Listă',
@@ -79,7 +78,7 @@ export const ui = {
       'Olga Tabun țese manual, la comandă, piese unice de artă textilă. Atelier de tapiserie în Chișinău.',
 
     'hero.kicker': 'Atelier de tapiserie · Chișinău',
-    'hero.titlu': 'Artă țesută, făcută pentru a fi moștenită.',
+    'hero.titlu': 'Arta care merită moștenită',
 
     'intro.1': 'Olga Tabun țese manual, la comandă, piese unice de artă textilă.',
     'intro.2': 'Fiecare lucrare cere săptămâni la războiul de țesut.',
@@ -188,6 +187,8 @@ export const ui = {
     'footer.provenienta':
       'Țesut manual în Chișinău, din fibre naturale. Fiecare piesă poartă semnătura autoarei.',
     'footer.instagram': 'Instagram',
+    'footer.facebook': 'Facebook',
+    'footer.scrie-ne': 'Scrie-ne',
     'footer.loc': 'Chișinău, Moldova',
 
     'a11y.sari': 'Sari la conținut',
@@ -203,8 +204,6 @@ export const ui = {
     'nav.despre': 'О нас',
     'nav.atelier': 'Ателье',
     'menu.loc': 'Кишинёв · ателье по записи',
-    'hero.l1': 'Висе',
-    'hero.l2': 'Цесуте',
     'idx.titlu': 'Портфолио',
     'foot.legal': 'Правовая информация',
     'foot.urmareste': 'Следите',
