@@ -87,6 +87,14 @@ body { isolation: isolate; }
 [aria-expanded='true'] .hd__bars i:first-child { top: 4px; transform: rotate(45deg); }
 [aria-expanded='true'] .hd__bars i:last-child  { top: 4px; transform: rotate(-45deg); }
 
+/* mobile hamburger scales down ~0.826x, matching the Figma mobile header instance */
+@media (max-width: 767px) {
+  .hd__bars { width: 18px; height: 7px; }
+  .hd__bars i:last-child { top: 6px; }
+  [aria-expanded='true'] .hd__bars i:first-child,
+  [aria-expanded='true'] .hd__bars i:last-child { top: 3px; }
+}
+
 .hd__label { font-size: var(--t-eyebrow); text-transform: uppercase; letter-spacing: var(--ls-ui); }
 
 /* absolutely centred so uneven side widths never shift the wordmark */
@@ -143,10 +151,14 @@ body { isolation: isolate; }
 }
 
 /* ---- generic enter fade ------------------------------------------------ */
-.rise { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-heavy), transform 700ms var(--ease-heavy); }
+.rise {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 700ms var(--ease-heavy), transform 700ms var(--ease-heavy);
+  transition-delay: var(--d, 0ms);
+}
 .rise.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .rise { transform: none; transition: opacity var(--d-fade) linear; }
+  .rise { transform: none; transition: opacity var(--d-fade) linear; transition-delay: 0ms; }
 }
 
 /* ---- image hover scale ------------------------------------------------- */
@@ -209,6 +221,7 @@ a:hover .imgmask img, a:focus-visible .imgmask img { transform: scale(1.1); }
 .ft__copy { text-align: center; margin-top: 36px; font-size: var(--t-meta);
   text-transform: uppercase; letter-spacing: var(--ls-micro); color: rgba(244, 242, 239, .4); }
 @media (max-width: 767px) {
-  .ft__cols { flex-direction: column; gap: 36px; }
-  .ft__col ul { flex-direction: row; flex-wrap: wrap; gap: 14px 20px; }
+  .ft__cols { flex-direction: column; gap: 36px; align-items: center; }
+  .ft__col { text-align: center; }
+  .ft__col ul { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px 20px; }
 }

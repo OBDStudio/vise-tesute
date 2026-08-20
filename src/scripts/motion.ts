@@ -185,8 +185,15 @@ function heroScrub() {
 }
 
 /* ------------------------------------------------------------ marquee row */
-/** Cards travel on X, mapped from vertical progress through the pinned
- *  track. Transform only — never `left` — so it stays on the compositor. */
+/** Cards travel mapped from vertical progress through the pinned track —
+ *  on X at desktop widths, on Y below 767px. Transform only — never `left`
+ *  or `top` — so it stays on the compositor either way.
+ *  The mobile axis is a deliberate choice, not from the Figma file (which
+ *  mocks a static two-card collage on mobile with no scroll-linked travel):
+ *  keep the scroll-driven feel on mobile but let it read top-to-bottom
+ *  instead of side-to-side. The start offset and travel divisor below are
+ *  first-pass constants — they need real-device tuning, not just DevTools
+ *  emulation, to confirm the stack starts/ends in a sensible place. */
 function marquee() {
   const track = document.querySelector<HTMLElement>('[data-marquee]');
   if (!track || reduce) return;
@@ -200,8 +207,14 @@ function marquee() {
     const total = r.height - innerHeight;
     if (total <= 0) return;
     const p = clamp01(-r.top / total);
-    const travel = row!.scrollWidth - innerWidth * 0.1;
-    row!.style.transform = `translate3d(${(innerWidth - p * travel).toFixed(1)}px,-50%,0)`;
+    if (matchMedia('(max-width: 767px)').matches) {
+      const travel = row!.scrollHeight - innerHeight * 0.1;
+      const y = innerHeight * 0.3 - p * travel;
+      row!.style.transform = `translate3d(-50%,${y.toFixed(1)}px,0)`;
+    } else {
+      const travel = row!.scrollWidth - innerWidth * 0.1;
+      row!.style.transform = `translate3d(${(innerWidth - p * travel).toFixed(1)}px,-50%,0)`;
+    }
   }
   const onScroll = () => {
     if (!raf) raf = requestAnimationFrame(place);
@@ -274,16 +287,29 @@ function index() {
     if (initial && chips.some((c) => c.dataset.filter === initial)) apply(initial);
   }
 
-  // drift pause control — motion that runs forever needs a real one
-  const pause = document.querySelector<HTMLButtonElement>('[data-drift-pause]');
-  const drift = document.querySelector<HTMLElement>('.drift');
-  if (pause && drift) {
-    if (reduce) pause.hidden = true;
-    pause.addEventListener('click', () => {
-      const p = drift.classList.toggle('is-paused');
-      pause.setAttribute('aria-pressed', String(p));
-      pause.textContent = p ? pause.dataset.play! : pause.dataset.pause!;
-    });
+  // grid stagger — 60ms per column, column count branches at 767px
+  const gridTiles = [...document.querySelectorAll<HTMLElement>('.idx__tile')];
+  if (gridTiles.length) {
+    const setStagger = () => {
+      const cols = matchMedia('(max-width: 767px)').matches ? 2 : 4;
+      gridTiles.forEach((el, i) => el.style.setProperty('--d', `${(i % cols) * 60}ms`));
+    };
+    setStagger();
+    addEventListener('resize', setStagger);
+  }
+
+  // grid/line view toggle — desktop only, mobile hides the toggle via CSS
+  const toggle = document.querySelector<HTMLElement>('[data-view-toggle]');
+  const grid = document.getElementById('idx-grid');
+  const line = document.getElementById('idx-line');
+  if (toggle && grid && line) {
+    const btns = [...toggle.querySelectorAll<HTMLButtonElement>('[data-view]')];
+    const apply = (view: string) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+      grid.hidden = view !== 'grila';
+      line.hidden = view !== 'linie';
+    };
+    btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.view!)));
   }
 }
 

@@ -34,7 +34,11 @@
   --page-max: 1440px;
 
   /* ---- type ------------------------------------------------------------- */
-  --f-display: 'Bodoni Moda', 'IvyMode', Georgia, serif;
+  /* Libre Bodoni is the Figma style tile's named display face — self-hosted
+     in fonts.css (Latin + Latin-ext, Prata standing in for Cyrillic under
+     the same family name). IvyMode is a further-out licensed target noted
+     in LAUNCH.md, not yet sourced; Georgia is the last-resort system stack. */
+  --f-display: 'Libre Bodoni', 'IvyMode', Georgia, serif;
   --f-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --t-xl:   clamp(4.5rem,    2.457rem + 8.381vw, 10rem);      /*  72 → 160 */
