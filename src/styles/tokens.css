@@ -34,6 +34,8 @@
   --page-max: 1440px;
 
   /* ---- type ------------------------------------------------------------- */
+  /* IvyMode is the specified face; Bodoni Moda is the licensed-free stand-in.
+     See LAUNCH.md → "IvyMode Light" before touching this stack. */
   --f-display: 'Bodoni Moda', 'IvyMode', Georgia, serif;
   --f-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 

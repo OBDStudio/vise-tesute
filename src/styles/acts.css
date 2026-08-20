@@ -179,6 +179,8 @@ canvas.scrub__canvas { display: block; }
   transform: scale(1.06); transition: transform 400ms var(--ease-image); }
 .wd__hero.is-in img { transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .wd__hero img { transform: none; transition: none; } }
+/* mobile hero is a 1:1 crop per the Figma mobile frame, not a full-viewport crop */
+@media (max-width: 767px) { .wd__hero { height: auto; aspect-ratio: 1; } }
 
 .wd__body { padding-top: 120px; padding-bottom: 120px; text-align: center; }
 .wd__title { margin-top: 22px; }
